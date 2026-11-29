@@ -38,18 +38,18 @@
       --reading-border: #E5E0D8;
     }
 
-    /* Dark Mode Colors (Estetik ve Modern) */
+    /* Dark Mode Colors */
     :root[data-theme="dark"] {
-      --bg: #0F172A; /* Slate 900 */
-      --surface: #1E293B; /* Slate 800 */
-      --surface-hover: #334155; /* Slate 700 */
-      --text-main: #F1F5F9; /* Slate 100 */
-      --text-light: #94A3B8; /* Slate 400 */
+      --bg: #0F172A;
+      --surface: #1E293B;
+      --surface-hover: #334155;
+      --text-main: #F1F5F9;
+      --text-light: #94A3B8;
       --border: #334155;
       --shadow: 0 10px 30px -5px rgba(0, 0, 0, 0.5);
       
-      --reading-bg: #111827; /* Gray 900 - Göz yormayan okuma arka planı */
-      --reading-text: #E2E8F0; /* Slate 200 - Çok parlak olmayan yumuşak beyaz */
+      --reading-bg: #111827;
+      --reading-text: #E2E8F0;
       --reading-border: #334155;
     }
 
@@ -230,28 +230,51 @@
     .badge-container { display: flex; flex-wrap: wrap; gap: 0.4rem; }
     .badge { background: var(--surface-hover); border: 1px solid var(--border); padding: 4px 10px; border-radius: 8px; font-size: 0.85rem; font-weight: 500; color: var(--text-main); }
     .badge-antonym { background: #FEE2E2; color: #991B1B; border-color: #FCA5A5; }
+    .badge-pos { font-size: 0.75rem; background: var(--primary); color: white; padding: 2px 7px; border-radius: 6px; font-weight: 700; text-transform: lowercase; vertical-align: middle; margin-left: 6px; }
     .example-item { font-style: italic; background: var(--surface-hover); padding: 1rem; border-left: 3px solid var(--primary); border-radius: 0 8px 8px 0; font-size: 0.95rem; line-height: 1.5; color: var(--text-main); }
     .btn-action-small { background: var(--surface-hover); color: var(--text-main); border: 1px solid var(--border); padding: 6px 12px; border-radius: 8px; font-size: 0.85rem; cursor: pointer; font-weight: 600; margin-top: 0.5rem; }
     .btn-tureng { background: var(--tureng); color: white; border: none; padding: 0.8rem 1.5rem; border-radius: 12px; font-size: 0.95rem; cursor: pointer; font-weight: 600; text-decoration: none; display: flex; align-items: center; justify-content: center; box-shadow: 0 4px 6px rgba(217, 37, 37, 0.15); }
+
+    /* TONE SELECTOR BUTTONS */
+    .tone-selector { display: flex; gap: 0.5rem; }
+    .tone-btn { flex: 1; padding: 6px 10px; border-radius: 8px; border: 1px solid var(--border); background: var(--surface-hover); color: var(--text-main); font-size: 0.85rem; font-weight: 700; cursor: pointer; transition: 0.2s; }
+    .tone-btn.pos.active { background: #D1FAE5; color: #065F46; border-color: #10B981; }
+    .tone-btn.neg.active { background: #FEE2E2; color: #991B1B; border-color: #EF4444; }
+    .tone-btn.neu.active { background: var(--primary); color: white; border-color: var(--primary); }
+    .tone-pill { font-size: 0.72rem; padding: 2px 7px; border-radius: 6px; font-weight: 800; }
+    .tone-pill.pos { background: #D1FAE5; color: #065F46; }
+    .tone-pill.neg { background: #FEE2E2; color: #991B1B; }
+    .tone-pill.neu { background: var(--surface-hover); color: var(--text-light); border: 1px solid var(--border); }
 
     .btn-view-notebook { width: 100%; background: var(--surface-hover); border: 2px solid var(--primary); color: var(--primary); padding: 0.8rem; border-radius: 12px; font-weight: 700; cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 0.5rem; transition: 0.2s; margin-bottom: 1rem; margin-top: 1rem;}
     .btn-view-notebook:hover { background: var(--primary); color: white; }
 
     /* YENİ MODERN DEFTER (TAM EKRAN GÖRÜNÜMÜ) */
-    .full-notebook-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 1rem; margin-top: 2rem; }
-    .full-notebook-card { background: var(--surface-hover); border: 1px solid var(--border); padding: 1.5rem; border-radius: 16px; box-shadow: 0 4px 6px rgba(0,0,0,0.02); display: flex; flex-direction: column; gap: 0.5rem; position: relative; transition: 0.2s;}
+    .full-notebook-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 1rem; margin-top: 1.5rem; }
+    .full-notebook-card { background: var(--surface-hover); border: 1px solid var(--border); padding: 1.5rem; border-radius: 16px; box-shadow: 0 4px 6px rgba(0,0,0,0.02); display: flex; flex-direction: column; gap: 0.6rem; position: relative; transition: 0.2s;}
     .full-notebook-card:hover { border-color: var(--primary); transform: translateY(-3px); box-shadow: 0 10px 15px rgba(0,0,0,0.05); }
-    .f-n-word { font-size: 1.4rem; font-weight: 800; color: var(--primary); display: flex; justify-content: space-between; align-items: center;}
+    .f-n-word { font-size: 1.35rem; font-weight: 800; color: var(--primary); display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 0.4rem; }
     .f-n-meaning { font-size: 1rem; font-weight: 600; color: var(--text-main); }
-    .f-n-context { font-size: 0.9rem; font-style: italic; color: var(--text-light); background: var(--bg); padding: 0.8rem; border-radius: 8px; margin-top: auto;}
+
+    .filter-bar { display: flex; gap: 0.5rem; margin-top: 1rem; flex-wrap: wrap; }
+    .filter-chip { padding: 6px 14px; border-radius: 20px; border: 1px solid var(--border); background: var(--surface); color: var(--text-main); font-size: 0.85rem; font-weight: 600; cursor: pointer; }
+    .filter-chip.active { background: var(--primary); color: white; border-color: var(--primary); }
 
     .notebook-list { max-height: 250px; overflow-y: auto; display: flex; flex-direction: column; gap: 0.5rem; margin-top: 1rem; padding-right: 5px; }
     .notebook-list::-webkit-scrollbar { width: 6px; }
     .notebook-list::-webkit-scrollbar-thumb { background: var(--border); border-radius: 10px; }
     .notebook-item { background: var(--surface-hover); border: 1px solid var(--border); padding: 1rem; border-radius: 12px; position: relative; }
-    .notebook-item-title { font-weight: 700; color: var(--primary); font-size: 1.05rem; margin-bottom: 4px; }
+    .notebook-item-title { font-weight: 700; color: var(--primary); font-size: 1.05rem; margin-bottom: 4px; padding-right: 30px; }
     .delete-btn { position: absolute; top: 1rem; right: 1rem; color: var(--danger); background: none; border: none; font-size: 0.8rem; cursor: pointer; font-weight: 600; opacity: 0.6; }
     .export-btns { display: grid; grid-template-columns: 1fr 1fr; gap: 0.5rem; margin-top: 1rem; padding-top: 1rem; border-top: 1px dashed var(--border); }
+
+    /* SYNONYM QUIZ MODAL */
+    .quiz-options-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 0.8rem; margin-top: 1.5rem; }
+    @media (max-width: 600px) { .quiz-options-grid { grid-template-columns: 1fr; } }
+    .quiz-opt-btn { padding: 1rem; border-radius: 14px; border: 2px solid var(--border); background: var(--surface-hover); color: var(--text-main); font-size: 1.05rem; font-weight: 600; cursor: pointer; text-align: center; transition: 0.2s; }
+    .quiz-opt-btn:hover:not(:disabled) { border-color: var(--primary); transform: translateY(-2px); }
+    .quiz-opt-btn.correct { background: #D1FAE5; color: #065F46; border-color: #10B981; }
+    .quiz-opt-btn.wrong { background: #FEE2E2; color: #991B1B; border-color: #EF4444; }
 
     /* CUSTOM ALERTS & MODALS */
     .custom-dialog-overlay {
@@ -281,7 +304,7 @@
     .modal-box.large { max-width: 1000px; }
     .close-modal { position: absolute; top: 20px; right: 20px; font-size: 1.5rem; cursor: pointer; color: var(--text-light); border: none; background: none; }
     
-    .flashcard { min-height: 250px; display: flex; flex-direction: column; justify-content: center; align-items: center; border: 2px dashed var(--border); border-radius: 20px; padding: 2rem; cursor: pointer; margin: 1.5rem 0; background: var(--surface-hover); text-align: center; }
+    .flashcard { min-height: 260px; display: flex; flex-direction: column; justify-content: center; align-items: center; border: 2px dashed var(--border); border-radius: 20px; padding: 2rem; cursor: pointer; margin: 1.5rem 0; background: var(--surface-hover); text-align: center; }
     .flashcard-word { font-size: 2.2rem; font-weight: 800; color: var(--primary); }
     .srs-grid { display: none; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-top: 20px; }
     .srs-btn { padding: 12px; border: none; border-radius: 12px; font-weight: 600; color: white; cursor: pointer; font-size: 0.9rem; }
@@ -359,7 +382,6 @@
       <button class="btn-header pomodoro-badge" id="pomodoro-btn" onclick="openPomodoroModal()" title="Odaklanma Seansı Ayarla">⏱️ 25:00</button>
     </div>
     
-    <!-- YENİ EKLENEN KARANLIK MOD BUTONU -->
     <div class="menu-section">
       <h3>🌙 Gece Modu</h3>
       <button class="btn-header" style="width: 100%; justify-content: center; font-size: 0.95rem;" onclick="toggleDarkMode()" id="dark-mode-btn">
@@ -441,7 +463,7 @@
         <div class="card" id="card-content">
           <div class="sidebar-title">Sözlük & Analiz</div>
           <p style="color: var(--text-light); font-size: 0.9rem; line-height: 1.5; margin:0;">
-            Anlamını görmek istediğiniz kelimenin üzerine tıklayın. Phrasal verb'ler (mavi renkliler) otomatik yakalanır.
+            Anlamını görmek istediğiniz kelimenin üzerine tıklayın. YDS/YÖKDİL kelimeleri ve Phrasal verb'ler (mavi) otomatik yakalanır.
           </p>
         </div>
 
@@ -456,6 +478,7 @@
           <div id="notebook-list" class="notebook-list"></div>
           
           <button class="btn-main" style="width:100%; background: linear-gradient(135deg, #8B5CF6, #6D28D9); color: white; margin-top: 1rem; justify-content:center;" onclick="openFlashcards()">🎴 Flashcard SRS Başlat</button>
+          <button class="btn-main" style="width:100%; background: linear-gradient(135deg, #10B981, #059669); color: white; margin-top: 0.6rem; justify-content:center;" onclick="openSynonymQuiz()">🎯 Eş Anlamlı Testi (Quiz)</button>
           
           <div class="export-btns">
             <button class="btn-main btn-secondary" style="font-size: 0.85rem;" onclick="downloadNotebookJSON()">JSON İndir</button>
@@ -467,38 +490,69 @@
   </div>
 </div>
 
+<!-- MODERN KELİME DEFTERİ MODAL -->
 <div id="full-notebook-modal" class="modal">
   <div class="modal-box large" style="background: var(--bg); max-height: 95vh;">
     <button class="close-modal" onclick="closeNotebookModal()">&times;</button>
-    <div style="display: flex; justify-content: space-between; align-items: center; border-bottom: 2px solid var(--border); padding-bottom: 1rem;">
+    <div style="display: flex; justify-content: space-between; align-items: center; border-bottom: 2px solid var(--border); padding-bottom: 1rem; flex-wrap: wrap; gap: 0.5rem;">
         <h2 style="margin:0; color: var(--primary); font-size: 1.8rem;">📚 Modern Kelime Defterim</h2>
         <span id="full-notebook-count" style="background: var(--surface-hover); padding: 8px 16px; border-radius: 20px; font-weight: bold; color: var(--text-main);">0 Kelime</span>
+    </div>
+    <div class="filter-bar">
+      <button class="filter-chip active" id="nb-filter-all" onclick="filterNotebook('all')">Tümü</button>
+      <button class="filter-chip" id="nb-filter-pos" onclick="filterNotebook('pos')">➕ Pozitif Ton (+)</button>
+      <button class="filter-chip" id="nb-filter-neg" onclick="filterNotebook('neg')">➖ Negatif Ton (-)</button>
+      <button class="filter-chip" id="nb-filter-neu" onclick="filterNotebook('neu')">⚪ Nötr</button>
     </div>
     <div id="full-notebook-container" class="full-notebook-grid"></div>
   </div>
 </div>
 
+<!-- SYNONYM QUIZ MODAL -->
+<div id="synonym-quiz-modal" class="modal">
+  <div class="modal-box">
+    <button class="close-modal" onclick="closeSynonymQuiz()">&times;</button>
+    <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:1rem;">
+      <h2 style="margin:0; color: var(--primary);">🎯 YDS Eş Anlamlı Testi</h2>
+      <span id="quiz-progress" style="font-weight:700; color:var(--text-light);">1 / 5</span>
+    </div>
+    <p style="color:var(--text-light); margin-top:0;">Aşağıdaki kelimenin İngilizce <strong>eş anlamlısını</strong> seçin:</p>
+    <div style="background:var(--surface-hover); border:1px solid var(--border); border-radius:16px; padding:1.5rem; text-align:center;">
+      <div id="quiz-question-word" style="font-size:2rem; font-weight:800; color:var(--primary);">Kelime</div>
+      <div id="quiz-question-hint" style="font-size:0.9rem; color:var(--text-light); margin-top:0.4rem;"></div>
+    </div>
+    <div id="quiz-options" class="quiz-options-grid"></div>
+    <div id="quiz-feedback" style="margin-top:1.2rem; text-align:center; font-weight:700; min-height:24px;"></div>
+    <div style="display:flex; justify-content:flex-end; margin-top:1rem;">
+      <button id="quiz-next-btn" class="btn-main btn-primary" style="display:none;" onclick="nextQuizQuestion()">Sonraki Soru →</button>
+    </div>
+  </div>
+</div>
+
+<!-- REHBER MODAL -->
 <div id="guide-modal" class="modal">
   <div class="modal-box large">
     <button class="close-modal" onclick="closeGuideModal()">&times;</button>
     <h2 style="margin-top:0; color: var(--primary); font-size: 1.8rem; border-bottom: 2px solid var(--border); padding-bottom: 1rem;">🚀 Akıllı Okuma Asistanı: Tam Kapsamlı Rehber</h2>
     <div class="guide-section">
-      <h3>1. Ana İşlevler ve Butonlar</h3>
+      <h3>1. YDS / YÖKDİL Kelime Analizi</h3>
       <ul>
-        <li><span class="guide-badge">☰ Hamburger Menü</span> Sol üst köşede bulunur. Uygulamanın yan menüsünü açarak Serinizi, Pomodoro sayacını, Tema Rengini ve Gece/Gündüz modunu yönetmenizi sağlar.</li>
-        <li><span class="guide-badge">📖 Defteri Modern Görünümde Aç</span> Defterinize kaydettiğiniz tüm kelimeleri ekranın ortasında devasa, şık bir grid (ızgara) yapısında görmenizi sağlar.</li>
+        <li><span class="guide-badge">B2 / C1 / C2 & Phrasal Verbs</span> Sınavlarda en çok çıkan 150+ akademik kelime ve phrasal verb otomatik olarak renklendirilir.</li>
+        <li><span class="guide-badge">➕ / ➖ Ton Etiketi</span> Sözlük kartında kelimenin pozitif veya negatif anlam yükünü işaretleyip Modern Defter'de tona göre filtreleme yapabilirsiniz.</li>
       </ul>
     </div>
     <div class="guide-section">
-      <h3>2. Okuma Geliştirici Araçlar</h3>
+      <h3>2. Tekrar ve Test Araçları</h3>
       <ul>
-        <li><span class="guide-badge">🧠 Biyonik Okuma</span> Kelimelerin sadece ilk hecelerini kalınlaştırarak okuma hızını artırır.</li>
+        <li><span class="guide-badge">🎴 Flashcard SRS</span> Ön yüzde kelimeyi ve türünü, arka yüzde Türkçe anlamını ve İngilizce eş anlamlılarını gösterir.</li>
+        <li><span class="guide-badge">🎯 Eş Anlamlı Testi (Quiz)</span> Defterinizdeki kelimeleri eş anlamlılarıyla 4 şıklı test formatında sorar.</li>
         <li><span class="guide-badge">📝 Kelimelerimi Test Et</span> Defterinize kaydettiğiniz kelimeleri metnin içinden silerek (Cloze Test) boşluk doldurma sınavına dönüştürür.</li>
       </ul>
     </div>
   </div>
 </div>
 
+<!-- POMODORO MODAL -->
 <div id="pomodoro-modal" class="modal">
   <div class="modal-box" style="max-width: 450px; text-align: center;">
     <button class="close-modal" onclick="closePomoModal()">&times;</button>
@@ -514,6 +568,7 @@
   </div>
 </div>
 
+<!-- KÜTÜPHANE MODAL -->
 <div id="library-modal" class="modal">
   <div class="modal-box large">
     <button class="close-modal" onclick="closeLibraryModal()">&times;</button>
@@ -526,15 +581,24 @@
   </div>
 </div>
 
+<!-- FLASHCARD SRS MODAL -->
 <div id="flashcard-modal" class="modal">
   <div class="modal-box">
     <button class="close-modal" onclick="closeFlashcards()">&times;</button>
     <h2 style="margin-top:0; color: var(--text-main);">Akıllı Tekrar (SRS)</h2>
     <div class="flashcard" onclick="flipCard()">
-      <div id="card-front" class="flashcard-word">Kelime</div>
-      <div id="card-back" style="display:none; margin-top: 1.5rem; width:100%;">
+      <div id="card-front-wrap" style="display:flex; align-items:center; gap:0.5rem; flex-wrap:wrap; justify-content:center;">
+        <span id="card-front" class="flashcard-word">Kelime</span>
+        <span id="card-front-pos" class="badge-pos" style="display:none;"></span>
+        <span id="card-front-tone" class="tone-pill" style="display:none;"></span>
+      </div>
+      <div style="font-size:0.8rem; color:var(--text-light); margin-top:0.6rem;" id="card-flip-hint">(Çevirmek için karta tıklayın)</div>
+      <div id="card-back" style="display:none; margin-top: 1.5rem; width:100%; border-top:1px dashed var(--border); padding-top:1.2rem;">
         <div id="card-meaning" class="meaning-text" style="margin-bottom: 1rem;">Anlamı</div>
-        <div id="card-context" style="font-size: 1rem; color: var(--text-main); font-style: italic; background: var(--surface); padding: 1rem; border-radius: 12px; border: 1px solid var(--border);">Bağlam</div>
+        <div id="card-synonyms-box" style="display:none;">
+          <div class="label" style="margin-bottom:0.4rem;">İngilizce Eş Anlamlılar</div>
+          <div id="card-synonyms" class="badge-container" style="justify-content:center;"></div>
+        </div>
       </div>
     </div>
     <div id="standard-nav" style="display: flex; gap: 1rem; justify-content: center;">
@@ -586,33 +650,71 @@
   function downloadNotebookCSV() {
       const notebook = getNotebook();
       if(notebook.length === 0) { cAlert("Defter boş.", "Hata", "❌"); return; }
-      let csvContent = "Kelime,Anlam,Öğrenildi,Bağlam\n";
-      notebook.forEach(item => { csvContent += `"${item.word.replace(/"/g, '""')}","${item.trMeaning.replace(/"/g, '""')}","${item.learned ? "Evet" : "Hayır"}","${item.contextSentence.replace(/"/g, '""')}"\n`; });
+      let csvContent = "Kelime,Tür,Ton,Anlam,Eş Anlamlılar,Öğrenildi\n";
+      notebook.forEach(item => {
+        const syns = (item.synonyms || []).join(', ');
+        const toneLabel = item.tone === 'pos' ? '+' : (item.tone === 'neg' ? '-' : 'Nötr');
+        csvContent += `"${item.word.replace(/"/g, '""')}","${item.pos || ''}","${toneLabel}","${item.trMeaning.replace(/"/g, '""')}","${syns.replace(/"/g, '""')}","${item.learned ? "Evet" : "Hayır"}"\n`;
+      });
       const blob = new Blob([new Uint8Array([0xEF, 0xBB, 0xBF]), csvContent], { type: "text/csv;charset=utf-8;" });
       const url = URL.createObjectURL(blob); const a = document.createElement("a"); a.href = url; a.download = "kelime_defterim.csv"; a.click(); URL.revokeObjectURL(url);
   }
 
-  function openNotebookModal() {
+  let currentNbFilter = 'all';
+  function filterNotebook(filterType) {
+      currentNbFilter = filterType;
+      ['all', 'pos', 'neg', 'neu'].forEach(t => {
+          document.getElementById(`nb-filter-${t}`).classList.toggle('active', t === filterType);
+      });
+      renderFullNotebookCards();
+  }
+
+  function renderFullNotebookCards() {
       const notebook = getNotebook();
       const container = document.getElementById('full-notebook-container');
       const countLabel = document.getElementById('full-notebook-count');
-      countLabel.textContent = `${notebook.length} Kelime`;
-      if(notebook.length === 0) {
-          container.innerHTML = `<div style="grid-column: 1 / -1; text-align: center; color: var(--text-light); padding: 3rem; font-size: 1.2rem;">Kayıtlı kelimeniz bulunmuyor.</div>`;
+      const filtered = notebook.filter(item => {
+          const t = item.tone || 'neu';
+          return currentNbFilter === 'all' ? true : t === currentNbFilter;
+      });
+      countLabel.textContent = `${filtered.length} Kelime`;
+      if(filtered.length === 0) {
+          container.innerHTML = `<div style="grid-column: 1 / -1; text-align: center; color: var(--text-light); padding: 3rem; font-size: 1.2rem;">Bu filtrede kayıtlı kelime bulunmuyor.</div>`;
       } else {
-          container.innerHTML = notebook.map(item => `
-              <div class="full-notebook-card">
-                  <div class="f-n-word">${item.word} ${item.learned ? '<span style="color: var(--secondary); font-size: 1rem;">✅ Öğrenildi</span>' : ''}</div>
-                  <div class="f-n-meaning">${item.trMeaning}</div>
-                  <div class="f-n-context">"${item.contextSentence}"</div>
-              </div>
-          `).join('');
+          container.innerHTML = filtered.map(item => {
+              const t = item.tone || 'neu';
+              const toneBadge = t === 'pos' ? '<span class="tone-pill pos">+ Pozitif</span>' : (t === 'neg' ? '<span class="tone-pill neg">- Negatif</span>' : '');
+              const posBadge = item.pos ? `<span class="badge-pos">${item.pos}</span>` : '';
+              const synHtml = (item.synonyms && item.synonyms.length > 0)
+                ? `<div class="badge-container" style="margin-top:0.3rem;">${item.synonyms.map(s => `<span class="badge">${s}</span>`).join('')}</div>`
+                : '';
+              return `
+                <div class="full-notebook-card">
+                    <div class="f-n-word">
+                      <span>${item.word} ${posBadge}</span>
+                      <div style="display:flex; gap:0.3rem; align-items:center;">
+                        ${toneBadge}
+                        ${item.learned ? '<span style="color: var(--secondary); font-size: 0.9rem;">✅</span>' : ''}
+                      </div>
+                    </div>
+                    <div class="f-n-meaning">${item.trMeaning}</div>
+                    ${synHtml}
+                </div>
+              `;
+          }).join('');
       }
+  }
+
+  function openNotebookModal() {
+      currentNbFilter = 'all';
+      ['all', 'pos', 'neg', 'neu'].forEach(t => {
+          document.getElementById(`nb-filter-${t}`).classList.toggle('active', t === 'all');
+      });
+      renderFullNotebookCards();
       document.getElementById('full-notebook-modal').style.display = 'flex';
   }
   function closeNotebookModal() { document.getElementById('full-notebook-modal').style.display = 'none'; }
 
-  // YENİ EKLENEN KARANLIK MOD FONKSİYONLARI
   function toggleDarkMode() {
       const html = document.documentElement;
       const currentTheme = html.getAttribute('data-theme');
@@ -625,11 +727,7 @@
   function updateDarkModeButton(theme) {
       const btn = document.getElementById('dark-mode-btn');
       if (btn) {
-          if (theme === 'dark') {
-              btn.innerHTML = '☀️ Aydınlık Modu Aç';
-          } else {
-              btn.innerHTML = '🌙 Karanlık Modu Aç';
-          }
+          btn.innerHTML = theme === 'dark' ? '☀️ Aydınlık Modu Aç' : '🌙 Karanlık Modu Aç';
       }
   }
 
@@ -640,12 +738,64 @@
     document.getElementById('progress-bar').style.width = scrolled + '%';
   });
 
+  // GENİŞLETİLMİŞ YDS / YÖKDİL KELİME VE PHRASAL VERB HAVUZU
   const cefrDict = { 
-    b2: new Set(["analyze", "approach", "assess", "assume"]),
-    c1: new Set(["abolish", "abrupt", "absurd", "abundance"]),
-    c2: new Set(["aberration", "abhor", "abject", "abnegation"])
+    b2: new Set([
+      "abandon", "accurate", "achieve", "acknowledge", "acquire", "adapt", "adequate", "adjust", "adopt", "advocate",
+      "alter", "analyze", "anticipate", "apparent", "approach", "appropriate", "assess", "assume", "attain", "attribute",
+      "beneficial", "capable", "cease", "challenge", "clarify", "coincide", "collapse", "compel", "compensate", "compile",
+      "comprehend", "comprise", "conceal", "conclude", "conduct", "confine", "conform", "consent", "consequence", "considerable",
+      "consistent", "constitute", "constrain", "consume", "contemporary", "contradict", "contribute", "controversial", "conventional", "convey",
+      "convince", "crucial", "decline", "deduce", "demonstrate", "denote", "deny", "depict", "derive", "diminish",
+      "discrete", "discriminate", "displace", "dispose", "distinct", "distort", "diverse", "dominate", "dramatic", "duration"
+    ]),
+    c1: new Set([
+      "abolish", "abrupt", "abstain", "absurd", "abundance", "accelerate", "accessible", "accommodate", "accumulate", "adhere",
+      "adverse", "alleviate", "allocate", "ambiguous", "ameliorate", "amplify", "analogous", "anomaly", "arbitrary", "ascertain",
+      "aspire", "assert", "assimilate", "augment", "autonomous", "coherent", "cohesion", "collaborate", "compelling", "comprehensive",
+      "conceive", "concurrent", "conducive", "confer", "consolidate", "contingent", "converge", "corroborate", "culminate", "curtail",
+      "deplete", "deter", "deteriorate", "detrimental", "deviate", "devise", "discrepancy", "disseminate", "diverge", "elaborate",
+      "elicit", "eloquent", "elusive", "emerge", "empirical", "encompass", "endorse", "enhance", "entail", "eradicate",
+      "erroneous", "exacerbate", "exceed", "excerpt", "exempt", "exhaustive", "explicit", "exploit", "facilitate", "feasible",
+      "fluctuate", "formidable", "foster", "fragile", "fundamental", "hamper", "hinder", "hostile", "hypothesis", "immerse",
+      "imminent", "impede", "imperative", "implement", "implicit", "incentive", "incessant", "inclined", "incompatible", "indigenous",
+      "indispensable", "induce", "inevitable", "infer", "inherent", "inhibit", "innate", "innovative", "insight", "instigate",
+      "integral", "integrate", "integrity", "intervene", "intricate", "intrinsic", "invaluable", "invoke", "jeopardize", "legitimate",
+      "lucrative", "manifest", "marginal", "mitigate", "negligible", "notorious", "novice", "obscure", "obsolete", "obstinate",
+      "omnipresent", "paradox", "paramount", "perceive", "perennial", "pervasive", "plausible", "postulate", "pragmatic", "precede",
+      "precipitate", "preclude", "predominant", "preliminary", "prevalent", "profound", "prohibit", "proliferate", "prominent", "prone",
+      "prosper", "provoke", "prudent", "redundant", "refute", "reluctant", "remedy", "resilient", "scrutinize", "substantiate",
+      "subtle", "succumb", "superficial", "surpass", "susceptible", "sustain", "tangible", "tentative", "thwart", "trivial",
+      "ubiquitous", "undermine", "unprecedented", "versatile", "viable", "vulnerable", "warrant", "withstand"
+    ]),
+    c2: new Set([
+      "aberration", "abhor", "abject", "abnegation", "acrimonious", "adamant", "alacrity", "anachronism", "antithesis", "apathy",
+      "appease", "arduous", "assiduous", "auspicious", "belligerent", "benevolent", "cacophony", "capricious", "catalyst", "caustic",
+      "circumvent", "clandestine", "cogent", "commensurate", "conundrum", "copious", "deleterious", "delineate", "denigrate", "despondent",
+      "dichotomy", "didactic", "diffident", "disparate", "ebullient", "eclectic", "egregious", "ephemeral", "equivocal", "esoteric",
+      "euphemism", "evanescent", "exculpate", "exorbitant", "fastidious", "fortuitous", "gregarious", "hackneyed", "hegemony", "iconoclast",
+      "idiosyncrasy", "ignominious", "immutable", "impecunious", "impervious", "implacable", "inadvertent", "incongruous", "indefatigable", "indolent",
+      "ineffable", "inexorable", "ingenuous", "inimical", "innocuous", "insidious", "intransigent", "inveterate", "irascible", "juxtapose",
+      "laconic", "lethargic", "magnanimous", "malevolent", "malleable", "mendacious", "mercurial", "meticulous", "misanthrope", "mollify",
+      "morose", "mundane", "nebulous", "nefarious", "nonchalant", "obdurate", "obfuscate", "obsequious", "onerous", "ostentatious",
+      "palliative", "panacea", "parsimonious", "pedantic", "penchant", "perfidious", "perfunctory", "pernicious", "perspicacious", "phlegmatic",
+      "platitude", "plethora", "polemical", "precipitous", "predilection", "prescient", "proclivity", "profligate", "propensity", "pugnacious",
+      "quixotic", "recalcitrant", "recondite", "redoubtable", "reprehensible", "repudiate", "reticent", "sagacious", "salient", "sanctimonious",
+      "sanguine", "sardonic", "scrupulous", "serendipity", "solicitous", "spurious", "stoic", "stolid", "stringent", "superfluous",
+      "surreptitious", "sycophant", "taciturn", "temerity", "tenacious", "torpid", "trenchant", "truculent", "ubiquity", "vacillate",
+      "venerate", "veracious", "vicarious", "vilify", "vindicate", "virulent", "vociferous", "voracious", "zealous"
+    ])
   };
-  const phrasalDict = new Set(["figure out", "make up", "set up", "give up"]);
+
+  const phrasalDict = new Set([
+    "account for", "act on", "add up", "allow for", "back up", "break down", "break out", "bring about", "bring up", "call for",
+    "call off", "carry out", "catch up", "check out", "clear up", "come across", "come up", "count on", "cut down", "deal with",
+    "do away", "draw up", "drop out", "end up", "fall apart", "figure out", "fill in", "find out", "get across", "get along",
+    "get over", "get rid", "give in", "give up", "go on", "go through", "hand over", "hold back", "keep up", "lay off",
+    "lead to", "leave out", "let down", "look after", "look into", "look up", "make up", "pass away", "pay off", "point out",
+    "pull off", "put forward", "put off", "put up", "rely on", "result in", "rule out", "run into", "run out", "set out",
+    "set up", "show up", "sort out", "stand for", "stem from", "take over", "take up", "turn down", "turn out", "wear out", "work out"
+  ]);
 
   let currentWordData = null;
   let srsFlashcards = []; 
@@ -717,7 +867,6 @@
   document.addEventListener('DOMContentLoaded', () => {
     loadNotebook();
     
-    // Karanlık Mod Başlangıç Ayarı
     const savedTheme = localStorage.getItem('app_theme') || 'light';
     document.documentElement.setAttribute('data-theme', savedTheme);
     updateDarkModeButton(savedTheme);
@@ -1087,14 +1236,16 @@
     } catch (err) { card.innerHTML = `<div class="sidebar-title">Cümle Çevirisi</div><div style="color: var(--danger);">Çeviri alınamadı.</div>`; }
   }
 
-  function getContextSentence(word) {
-    const rawText = document.getElementById('text-input').value;
-    if (!rawText) return "Bağlam bulunamadı.";
-    const sentences = rawText.match(/[^.!?]+[.!?]+/g) || [rawText];
-    const escapedWord = word.replace(/[-\/\\^$*+?.()|[\]{}]/g, '\\$&');
-    const regex = new RegExp(`\\b${escapedWord}\\b`, 'i');
-    for (let sentence of sentences) { if (regex.test(sentence)) return sentence.trim(); }
-    return "Bağlam cümlesi bulunamadı.";
+  function mapPartOfSpeech(posRaw) {
+    if (!posRaw) return '';
+    const p = posRaw.toLowerCase();
+    if (p.includes('verb')) return 'v.';
+    if (p.includes('noun')) return 'n.';
+    if (p.includes('adjective')) return 'adj.';
+    if (p.includes('adverb')) return 'adv.';
+    if (p.includes('preposition')) return 'prep.';
+    if (p.includes('conjunction')) return 'conj.';
+    return p;
   }
 
   async function handleWordClick(event, word) {
@@ -1109,7 +1260,6 @@
 
     const card = document.getElementById('card-content');
     card.innerHTML = `<div class="sidebar-title">${word}</div><div style="margin-top:1rem;"><div class="skeleton-line" style="width:80%;"></div><div class="skeleton-line" style="width:60%;"></div></div>`;
-    const contextSentence = getContextSentence(word);
 
     try {
       const [trResponse, enDictResponse] = await Promise.allSettled([
@@ -1117,10 +1267,15 @@
         fetch(`https://api.dictionaryapi.dev/api/v2/entries/en/${encodeURIComponent(cleanWord)}`)
       ]);
       
-      let trMeaningsList = []; let synonyms = []; let antonyms = [];
+      let trMeaningsList = []; let synonyms = []; let antonyms = []; let posList = [];
       if (trResponse.status === 'fulfilled') {
         const trData = await trResponse.value.json();
-        if (trData[1]) { trData[1].forEach(pos => { if (pos[1]) pos[1].forEach(m => trMeaningsList.push(m)); }); }
+        if (trData[1]) {
+          trData[1].forEach(pos => {
+            if (pos[0]) posList.push(mapPartOfSpeech(pos[0]));
+            if (pos[1]) pos[1].forEach(m => trMeaningsList.push(m));
+          });
+        }
         if (trMeaningsList.length === 0 && trData[0] && trData[0][0]) { trMeaningsList.push(trData[0][0][0]); }
       } else { trMeaningsList.push("Anlam bulunamadı."); }
 
@@ -1128,37 +1283,65 @@
         const enData = await enDictResponse.value.json();
         if (Array.isArray(enData) && enData[0]?.meanings) {
           enData[0].meanings.forEach(m => { 
+            if (m.partOfSpeech) posList.push(mapPartOfSpeech(m.partOfSpeech));
             if (m.synonyms) synonyms.push(...m.synonyms); 
             if (m.antonyms) antonyms.push(...m.antonyms); 
           });
         }
       }
       
+      const finalPos = [...new Set(posList.filter(Boolean))].slice(0, 2).join(' / ');
       const finalMeanings = [...new Set(trMeaningsList)].slice(0, 3).join(', ');
-      currentWordData = { word: cleanWord, trMeaning: finalMeanings, synonyms: [...new Set(synonyms)].slice(0, 3), antonyms: [...new Set(antonyms)].slice(0, 3), contextSentence, learned: false };
+      currentWordData = {
+        word: cleanWord,
+        pos: finalPos,
+        tone: 'neu',
+        trMeaning: finalMeanings,
+        synonyms: [...new Set(synonyms)].slice(0, 5),
+        antonyms: [...new Set(antonyms)].slice(0, 3),
+        learned: false
+      };
       dictionaryCache[cleanWord] = currentWordData;
       renderWordCard(currentWordData);
     } catch (error) { card.innerHTML = `<div class="sidebar-title">${word}</div><div style="color: var(--danger);">Bağlantı hatası.</div>`; }
   }
 
+  function setWordTone(tone) {
+    if (!currentWordData) return;
+    currentWordData.tone = tone;
+    dictionaryCache[currentWordData.word] = currentWordData;
+    
+    // Eğer defterde zaten kayıtlıysa tonunu orada da güncelle
+    let notebook = getNotebook();
+    const idx = notebook.findIndex(item => item.word === currentWordData.word);
+    if (idx !== -1) {
+      notebook[idx].tone = tone;
+      localStorage.setItem('modernWordNotebook', JSON.stringify(notebook));
+      loadNotebook();
+    }
+    renderWordCard(currentWordData);
+  }
+
   function renderWordCard(data) {
     const card = document.getElementById('card-content');
-    const escapedSentence = data.contextSentence.replace(/'/g, "\\'").replace(/"/g, "&quot;");
     const turengUrl = `https://tureng.com/tr/turkce-ingilizce/${encodeURIComponent(data.word)}`;
+    const activeTone = data.tone || 'neu';
     card.innerHTML = `
-      <div class="sidebar-title" style="display:flex; justify-content:space-between;">
-        <span>${data.word}</span>
-        <button class="btn-action-small" onclick="speakText('${data.word}')">🔊</button>
+      <div class="sidebar-title" style="display:flex; justify-content:space-between; align-items:center;">
+        <span>${data.word} ${data.pos ? `<span class="badge-pos">${data.pos}</span>` : ''}</span>
+        <button class="btn-action-small" style="margin-top:0;" onclick="speakText('${data.word}')">🔊</button>
+      </div>
+      <div class="meaning-box">
+        <div class="label">Anlam Tonu</div>
+        <div class="tone-selector">
+          <button class="tone-btn pos ${activeTone === 'pos' ? 'active' : ''}" onclick="setWordTone('pos')">➕ Pozitif</button>
+          <button class="tone-btn neg ${activeTone === 'neg' ? 'active' : ''}" onclick="setWordTone('neg')">➖ Negatif</button>
+          <button class="tone-btn neu ${activeTone === 'neu' ? 'active' : ''}" onclick="setWordTone('neu')">⚪ Nötr</button>
+        </div>
       </div>
       <div class="meaning-box"><div class="label">Türkçe Anlamları</div><div class="meaning-text">${data.trMeaning}</div></div>
       ${data.synonyms && data.synonyms.length > 0 ? `<div class="meaning-box"><div class="label">Eş Anlamlılar</div><div class="badge-container">${data.synonyms.map(s => `<span class="badge">${s}</span>`).join('')}</div></div>` : ''}
       ${data.antonyms && data.antonyms.length > 0 ? `<div class="meaning-box"><div class="label">Zıt Anlamlılar</div><div class="badge-container">${data.antonyms.map(a => `<span class="badge badge-antonym">${a}</span>`).join('')}</div></div>` : ''}
-      <div class="meaning-box">
-        <div class="label" style="display:flex; justify-content:space-between;">
-          <span>Metindeki Bağlam</span><span style="cursor:pointer;" onclick="speakText('${escapedSentence}')">🔊</span>
-        </div>
-        <div class="example-item">"${data.contextSentence}"</div>
-      </div>
       <div style="display:flex; gap:0.5rem; margin-top:1.5rem;">
         <button class="btn-main btn-primary" style="flex:1; justify-content:center; font-size:0.95rem;" onclick="saveCurrentWord()">+ Deftere Ekle</button>
         <a href="${turengUrl}" target="_blank" class="btn-tureng" title="Tureng'de detaylı incele">Tureng</a>
@@ -1186,7 +1369,7 @@
       loadNotebook();
       if (document.getElementById('text-input').value.trim() !== '') processText();
       
-      await cAlert(`"${currentWordData.word}" başarıyla çalışma defterinize eklendi. Kelimeleri SRS sistemiyle dilediğiniz zaman test edebilirsiniz.`, "Kelime Eklendi", "✅");
+      await cAlert(`"${currentWordData.word}" başarıyla çalışma defterinize eklendi. Kelimeleri SRS sistemi veya Eş Anlamlı Testi ile çalışabilirsiniz.`, "Kelime Eklendi", "✅");
     } else { 
       await cAlert('Bu kelime zaten defterinizde kayıtlı!', 'Zaten Kayıtlı', "⚠️"); 
     }
@@ -1204,17 +1387,22 @@
     const listContainer = document.getElementById('notebook-list');
     document.getElementById('saved-count').textContent = `${notebook.length} kayıt`;
     if (notebook.length === 0) { listContainer.innerHTML = '<p style="font-size:0.9rem; color:var(--text-light);">Defter boş.</p>'; return; }
-    listContainer.innerHTML = notebook.map(item => `
-      <div class="notebook-item">
-        <div class="notebook-item-title" style="display:flex; justify-content:space-between;">
-            <span>${item.word} ${item.learned ? ' <span style="color:var(--secondary);font-size:0.8rem;">✓</span>' : ''}</span>
+    listContainer.innerHTML = notebook.map(item => {
+      const toneBadge = item.tone === 'pos' ? '<span class="tone-pill pos">+</span>' : (item.tone === 'neg' ? '<span class="tone-pill neg">-</span>' : '');
+      const posBadge = item.pos ? `<span class="badge-pos" style="font-size:0.65rem;">${item.pos}</span>` : '';
+      return `
+        <div class="notebook-item">
+          <div class="notebook-item-title">
+              <span>${item.word} ${posBadge} ${toneBadge} ${item.learned ? ' <span style="color:var(--secondary);font-size:0.8rem;">✓</span>' : ''}</span>
+          </div>
+          <div style="font-size: 0.9rem; margin-bottom: 5px;">${item.trMeaning}</div>
+          <button class="delete-btn" onclick="deleteWord('${item.word}')">Sil</button>
         </div>
-        <div style="font-size: 0.9rem; margin-bottom: 5px;">${item.trMeaning}</div>
-        <button class="delete-btn" onclick="deleteWord('${item.word}')">Sil</button>
-      </div>
-    `).join('');
+      `;
+    }).join('');
   }
 
+  // FLASHCARD SRS (Ön yüzde kelime + tür + ton | Arka yüzde Türkçe anlam + İngilizce Eş Anlamlılar)
   async function openFlashcards() {
     let nb = getNotebook();
     if (!nb.length) { await cAlert("Defterde çalışılacak kelime yok.", "Uyarı", "⚠️"); return; }
@@ -1239,14 +1427,35 @@
     }
     const card = srsFlashcards[currentCardIndex];
     document.getElementById('card-front').textContent = card.word;
+    
+    const posEl = document.getElementById('card-front-pos');
+    if (card.pos) { posEl.textContent = card.pos; posEl.style.display = 'inline-block'; }
+    else { posEl.style.display = 'none'; }
+
+    const toneEl = document.getElementById('card-front-tone');
+    if (card.tone === 'pos') { toneEl.textContent = '+ Pozitif'; toneEl.className = 'tone-pill pos'; toneEl.style.display = 'inline-block'; }
+    else if (card.tone === 'neg') { toneEl.textContent = '- Negatif'; toneEl.className = 'tone-pill neg'; toneEl.style.display = 'inline-block'; }
+    else { toneEl.style.display = 'none'; }
+
     document.getElementById('card-meaning').textContent = card.trMeaning;
-    document.getElementById('card-context').textContent = `"${card.contextSentence}"`;
+
+    const synBox = document.getElementById('card-synonyms-box');
+    const synContainer = document.getElementById('card-synonyms');
+    if (card.synonyms && card.synonyms.length > 0) {
+      synContainer.innerHTML = card.synonyms.map(s => `<span class="badge">${s}</span>`).join('');
+      synBox.style.display = 'block';
+    } else {
+      synBox.style.display = 'none';
+    }
+
+    document.getElementById('card-flip-hint').style.display = 'block';
     document.getElementById('card-back').style.display = 'none';
     document.getElementById('standard-nav').style.display = 'flex';
     document.getElementById('srs-nav').style.display = 'none';
   }
   
   function flipCard() {
+    document.getElementById('card-flip-hint').style.display = 'none';
     document.getElementById('card-back').style.display = 'block';
     document.getElementById('standard-nav').style.display = 'none';
     document.getElementById('srs-nav').style.display = 'grid';
@@ -1283,6 +1492,92 @@
     if (document.getElementById('text-input').value.trim() !== '') processText();
   }
 
+  // YDS SYNONYM QUIZ MOTORU
+  const fallbackDistractors = [
+    "abstain", "deteriorate", "alleviate", "susceptible", "conducive", "hamper", "substantiate", "detrimental",
+    "comply", "prevalent", "mitigate", "exacerbate", "corroborate", "impede", "scrutinize", "ubiquitous",
+    "ambiguous", "coherent", "negligible", "plausible", "reluctant", "tangible", "vulnerable", "arbitrary"
+  ];
+  let quizQuestions = [];
+  let quizIndex = 0;
+  let quizScore = 0;
+
+  async function openSynonymQuiz() {
+    const nb = getNotebook();
+    const eligible = nb.filter(item => item.synonyms && item.synonyms.length > 0);
+    if (eligible.length < 2) {
+      await cAlert("Eş anlamlı testi başlatmak için defterinizde en az 2 eş anlamlısı bulunan kelime kayıtlı olmalıdır.", "Yetersiz Kelime", "⚠️");
+      return;
+    }
+    const shuffled = [...eligible].sort(() => Math.random() - 0.5).slice(0, 10);
+    const allPool = [...new Set([...nb.flatMap(w => [w.word, ...(w.synonyms || [])]), ...fallbackDistractors])];
+
+    quizQuestions = shuffled.map(item => {
+      const correctSyn = item.synonyms[Math.floor(Math.random() * item.synonyms.length)];
+      const distractors = allPool
+        .filter(w => w.toLowerCase() !== item.word.toLowerCase() && !item.synonyms.map(s => s.toLowerCase()).includes(w.toLowerCase()))
+        .sort(() => Math.random() - 0.5)
+        .slice(0, 3);
+      const options = [correctSyn, ...distractors].sort(() => Math.random() - 0.5);
+      return { word: item.word, pos: item.pos, correct: correctSyn, options };
+    });
+
+    quizIndex = 0;
+    quizScore = 0;
+    document.getElementById('synonym-quiz-modal').style.display = 'flex';
+    renderQuizQuestion();
+  }
+
+  function closeSynonymQuiz() { document.getElementById('synonym-quiz-modal').style.display = 'none'; }
+
+  function renderQuizQuestion() {
+    const q = quizQuestions[quizIndex];
+    document.getElementById('quiz-progress').textContent = `${quizIndex + 1} / ${quizQuestions.length}`;
+    document.getElementById('quiz-question-word').textContent = q.word;
+    document.getElementById('quiz-question-hint').textContent = q.pos ? `Tür: ${q.pos}` : '';
+    document.getElementById('quiz-feedback').textContent = '';
+    document.getElementById('quiz-next-btn').style.display = 'none';
+
+    const optContainer = document.getElementById('quiz-options');
+    optContainer.innerHTML = q.options.map(opt => `
+      <button class="quiz-opt-btn" onclick="checkQuizAnswer(this, '${opt.replace(/'/g, "\\'")}')">${opt}</button>
+    `).join('');
+  }
+
+  function checkQuizAnswer(btn, selected) {
+    const q = quizQuestions[quizIndex];
+    const buttons = document.querySelectorAll('.quiz-opt-btn');
+    buttons.forEach(b => b.disabled = true);
+
+    const feedback = document.getElementById('quiz-feedback');
+    if (selected === q.correct) {
+      btn.classList.add('correct');
+      quizScore++;
+      feedback.style.color = 'var(--secondary)';
+      feedback.textContent = '✅ Doğru!';
+    } else {
+      btn.classList.add('wrong');
+      buttons.forEach(b => { if (b.textContent === q.correct) b.classList.add('correct'); });
+      feedback.style.color = 'var(--danger)';
+      feedback.textContent = `❌ Yanlış! Doğru cevap: ${q.correct}`;
+    }
+
+    const nextBtn = document.getElementById('quiz-next-btn');
+    nextBtn.textContent = quizIndex + 1 < quizQuestions.length ? 'Sonraki Soru →' : 'Sonucu Gör 🏆';
+    nextBtn.style.display = 'inline-flex';
+  }
+
+  async function nextQuizQuestion() {
+    quizIndex++;
+    if (quizIndex < quizQuestions.length) {
+      renderQuizQuestion();
+    } else {
+      closeSynonymQuiz();
+      await cAlert(`Eş Anlamlı Testi Tamamlandı!\nSkorunuz: ${quizScore} / ${quizQuestions.length}`, "Quiz Sonucu", "🎯");
+    }
+  }
+
+  // KÜTÜPHANE FONKSİYONLARI
   function getLibrary() { return JSON.parse(localStorage.getItem('myReadingLibrary') || '[]'); }
   
   async function saveTextToLibrary() {
@@ -1369,12 +1664,16 @@
     if (!text) { await cAlert("Yazdırılacak metin bulunamadı!", "Hata", "❌"); return; }
     const notebook = getNotebook();
     const vocabListContainer = document.getElementById('print-vocab-list');
-    document.getElementById('print-vocab-section').style.display = 'block';
-    if (notebook.length > 0) {
-      vocabListContainer.innerHTML = notebook.map(item => `<div class="print-vocab-item"><span class="print-word">${item.word}</span> - <span class="print-meaning">${item.trMeaning}</span></div>`).join('');
-    } else vocabListContainer.innerHTML = "<p>Defterinize kaydedilmiş kelime bulunmuyor.</p>";
+    if (vocabListContainer && document.getElementById('print-vocab-section')) {
+      document.getElementById('print-vocab-section').style.display = 'block';
+      if (notebook.length > 0) {
+        vocabListContainer.innerHTML = notebook.map(item => `<div class="print-vocab-item"><span class="print-word">${item.word}</span> - <span class="print-meaning">${item.trMeaning}</span></div>`).join('');
+      } else vocabListContainer.innerHTML = "<p>Defterinize kaydedilmiş kelime bulunmuyor.</p>";
+    }
     window.print();
-    document.getElementById('print-vocab-section').style.display = 'none';
+    if (document.getElementById('print-vocab-section')) {
+      document.getElementById('print-vocab-section').style.display = 'none';
+    }
   }
 </script>
 </body>
